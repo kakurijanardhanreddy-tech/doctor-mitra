@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Book an Appointment | {{ hospital.name }}{% endblock %}
+{% block content %}
+{% include "includes/banner.html" with heading="Book an Appointment" intro="Send your request. Our staff will confirm it." %}
+<section class="section section-tint"><div class="container narrow">{% include "includes/booking_form.html" %}</div></section>
+{% endblock %}

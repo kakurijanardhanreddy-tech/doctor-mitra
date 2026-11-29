@@ -1,0 +1,14 @@
+<article class="doctor-card">
+  {% if doctor.photo %}<img src="{{ doctor.photo.url }}" alt="{{ doctor.name }}" loading="lazy">{% else %}<div class="no-photo" aria-hidden="true">+</div>{% endif %}
+  <div class="body">
+    <h3>{{ doctor.name }}</h3>
+    <p class="dept">{{ doctor.department.name }}</p>
+    <p>{{ doctor.qualification }}<br>{{ doctor.experience_years }} years of experience
+      {% if doctor.consultation_fee is not None %}<br>Consultation fee: &#8377;{{ doctor.consultation_fee|floatformat:"-2" }}{% endif %}
+      {% if doctor.available_days %}<br>Available: {{ doctor.available_days }}{% endif %}</p>
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn btn-outline-primary-x" href="{{ doctor.get_absolute_url }}">View Profile</a>
+      <a class="btn btn-accent" href="{% url 'appointments:book' %}?doctor={{ doctor.pk }}">Book Appointment</a>
+    </div>
+  </div>
+</article>

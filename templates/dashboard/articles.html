@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Health Articles | {{ hospital.name }}{% endblock %}
+{% block content %}
+{% include "includes/banner.html" with heading="Health Articles" %}
+<section class="section"><div class="container"><div class="row g-4">
+  {% for a in articles %}<div class="col-md-6 col-lg-4">{% include "includes/article_card.html" %}</div>
+  {% empty %}<p class="text-center">Articles will be added soon.</p>{% endfor %}
+</div></div></section>
+{% endblock %}

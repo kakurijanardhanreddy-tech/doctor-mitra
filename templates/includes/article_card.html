@@ -1,0 +1,5 @@
+<article class="doctor-card">
+  {% if a.image %}<img src="{{ a.image.url }}" alt="" loading="lazy">{% endif %}
+  <div class="body"><p class="dept">{{ a.category }} &middot; {{ a.published_on|date:"j M Y" }}</p>
+    <h3>{{ a.title }}</h3><a class="more" href="{% url 'dashboard:article' a.slug %}">Read article &rarr;</a></div>
+</article>

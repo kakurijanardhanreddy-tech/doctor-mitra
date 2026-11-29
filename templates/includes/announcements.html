@@ -1,0 +1,9 @@
+{% if announcements %}
+<div class="ticker" aria-label="Hospital announcements">
+  <div class="ticker-track">
+    <ul>
+      {% for item in announcements %}<li>{{ item.message }}</li>{% endfor %}
+    </ul>
+  </div>
+</div>
+{% endif %}

@@ -1,0 +1,33 @@
+{% load static %}
+<div class="topbar d-none d-md-block">
+  <div class="container d-flex justify-content-between gap-3">
+    <span>{{ hospital.tagline }}</span>
+    <span class="d-flex gap-4">
+      {% if hospital.phone %}<a href="tel:{{ hospital.phone|cut:' ' }}">{{ hospital.phone }}</a>{% endif %}
+      {% if hospital.email %}<a href="mailto:{{ hospital.email }}">{{ hospital.email }}</a>{% endif %}
+    </span>
+  </div>
+</div>
+{% with view=request.resolver_match.view_name %}
+<nav class="navbar navbar-expand-xl site-nav sticky-top">
+  <div class="container">
+    <a class="navbar-brand brand" href="{% url 'dashboard:home' %}">
+      <img src="{% if hospital.logo %}{{ hospital.logo.url }}{% else %}{% static 'img/logo.svg' %}{% endif %}" alt="" width="44" height="44">
+      <span>{{ hospital.name }}</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu"
+            aria-controls="mainMenu" aria-expanded="false" aria-label="Open menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="mainMenu">
+      <ul class="navbar-nav ms-auto align-items-xl-center">
+        <li class="nav-item"><a class="nav-link{% if view == 'dashboard:home' %} active" aria-current="page{% endif %}" href="{% url 'dashboard:home' %}">Home</a></li>
+        <li class="nav-item"><a class="nav-link{% if view == 'dashboard:about' %} active" aria-current="page{% endif %}" href="{% url 'dashboard:about' %}">About Us</a></li>
+        <li class="nav-item"><a class="nav-link{% if view == 'doctors:departments' or view == 'doctors:department' %} active" aria-current="page{% endif %}" href="{% url 'doctors:departments' %}">Departments</a></li>
+        <li class="nav-item"><a class="nav-link{% if view == 'doctors:doctors' or view == 'doctors:doctor' %} active" aria-current="page{% endif %}" href="{% url 'doctors:doctors' %}">Doctors</a></li>
+        <li class="nav-item"><a class="nav-link{% if view == 'dashboard:laboratory' %} active" aria-current="page{% endif %}" href="{% url 'dashboard:laboratory' %}">Lab &amp; Diagnostics</a></li>
+        <li class="nav-item"><a class="nav-link{% if view == 'dashboard:contact' %} active" aria-current="page{% endif %}" href="{% url 'dashboard:contact' %}">Contact Us</a></li>
+        <li class="nav-item ms-xl-3 my-2 my-xl-0"><a class="btn btn-accent{% if request.resolver_match.app_name == 'appointments' %} current" aria-current="page{% endif %}" href="{% url 'appointments:book' %}">Book an Appointment</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+{% endwith %}

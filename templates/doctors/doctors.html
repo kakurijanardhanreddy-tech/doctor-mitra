@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Doctors | {{ hospital.name }}{% endblock %}
+{% block content %}
+{% include "includes/banner.html" with heading="Find a Doctor" intro="Search by name or department." %}
+<section class="section"><div class="container">
+  <form method="get" class="panel row g-3 mb-4">
+    <div class="col-md-5"><input class="form-control" name="q" value="{{ query }}" placeholder="Doctor name" aria-label="Doctor name"></div>
+    <div class="col-md-5"><select class="form-select" name="department" aria-label="Department"><option value="">All departments</option>
+      {% for d in departments %}<option value="{{ d.slug }}" {% if d.slug == selected %}selected{% endif %}>{{ d.name }}</option>{% endfor %}</select></div>
+    <div class="col-md-2"><button class="btn btn-accent w-100" type="submit">Search</button></div>
+  </form>
+  <div class="row g-4">
+    {% for doctor in doctors %}<div class="col-md-6 col-lg-4">{% include "includes/doctor_card.html" %}</div>
+    {% empty %}<p class="text-center">No doctor profiles found.</p>{% endfor %}
+  </div>
+</div></section>
+{% endblock %}

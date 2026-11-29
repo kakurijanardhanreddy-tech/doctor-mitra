@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Request received | {{ hospital.name }}{% endblock %}
+{% block content %}
+<section class="section section-tint"><div class="container narrow"><div class="panel">
+  <p class="eyebrow text-start">Request received</p>
+  <h1>Thank you, {{ appointment.full_name }}</h1>
+  <p>Your request is saved and is <strong>waiting for confirmation</strong>.</p>
+  <dl class="row">
+    <dt class="col-sm-4">Appointment ID</dt><dd class="col-sm-8">{{ appointment.reference }}</dd>
+    <dt class="col-sm-4">Department</dt><dd class="col-sm-8">{{ appointment.department.name }}</dd>
+    <dt class="col-sm-4">Doctor</dt><dd class="col-sm-8">{{ appointment.doctor.name|default:"To be assigned" }}</dd>
+    <dt class="col-sm-4">Preferred date</dt><dd class="col-sm-8">{{ appointment.date|date:"j F Y" }}</dd>
+    <dt class="col-sm-4">Preferred time</dt><dd class="col-sm-8">{{ appointment.time|time:"h:i A" }}</dd>
+    <dt class="col-sm-4">Mode</dt><dd class="col-sm-8">{{ appointment.get_mode_display }}</dd>
+  </dl>
+  <div class="alert alert-info">
+    Please note your Appointment ID. We send appointment details to {{ appointment.email }}.
+    If you do not see the email, check your spam folder or call us.
+  </div>
+  <a class="btn btn-accent" href="{% url 'dashboard:home' %}">Back to home</a>
+</div></div></section>
+{% endblock %}

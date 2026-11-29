@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} | {{ hospital.name }}{% endblock %}
+{% block content %}
+{% include "includes/banner.html" with heading=page.title %}
+<section class="section"><div class="container narrow">{{ page.body|linebreaks }}</div></section>
+{% endblock %}

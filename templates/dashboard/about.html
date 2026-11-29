@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}About Us | {{ hospital.name }}{% endblock %}
+{% block content %}
+{% include "includes/banner.html" with heading=hospital.about_title %}
+<section class="section"><div class="container narrow">
+  {% if about_photo %}<img class="about-photo" src="{{ about_photo.image.url }}" alt="{{ about_photo.title }}">{% endif %}
+  {{ hospital.about_text|linebreaks }}
+</div></section>
+{% if facilities %}<section class="section section-tint"><div class="container"><h2 class="section-title">Hospital Facilities</h2>
+  <div class="row g-4">{% for s in facilities %}<div class="col-md-6 col-lg-4"><article class="card-soft"><h3>{{ s.name }}</h3><p>{{ s.description }}</p></article></div>{% endfor %}</div>
+</div></section>{% endif %}
+{% if gallery_photos %}<section class="section" id="gallery"><div class="container"><h2 class="section-title">Our Photo Gallery</h2>
+  <div class="row g-4">{% for photo in gallery_photos %}<div class="col-sm-6 col-lg-4"><figure class="gallery-card"><img src="{{ photo.image.url }}" alt="{{ photo.title }}" loading="lazy"><figcaption>{{ photo.title }}</figcaption></figure></div>{% endfor %}</div>
+</div></section>{% endif %}
+{% endblock %}

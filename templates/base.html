@@ -1,0 +1,27 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ hospital.name }}{% endblock %}</title>
+  <link rel="icon" href="{% if hospital.logo %}{{ hospital.logo.url }}{% else %}{% static 'img/logo.svg' %}{% endif %}">
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'vendor/aos/aos.css' %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <style>:root { --primary: {{ hospital.primary_colour }}; --accent: {{ hospital.accent_colour }}; }</style>
+  <noscript><style>[data-aos] { opacity: 1 !important; transform: none !important; }</style></noscript>
+</head>
+<body>
+  {% include "includes/header.html" %}
+  {% include "includes/announcements.html" %}
+  <main>
+    {% if messages %}<div class="container mt-3" role="status">{% for m in messages %}<div class="alert alert-{% if m.tags == 'error' %}danger{% else %}success{% endif %}">{{ m }}</div>{% endfor %}</div>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  {% include "includes/footer.html" %}
+  <script src="{% static 'vendor/bootstrap/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'vendor/aos/aos.js' %}"></script>
+  <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

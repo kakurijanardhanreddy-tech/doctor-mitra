@@ -1,0 +1,58 @@
+{% load static %}
+<footer class="site-footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="brand mb-3">
+          <img src="{% if hospital.logo %}{{ hospital.logo.url }}{% else %}{% static 'img/logo.svg' %}{% endif %}" alt="" width="44" height="44">
+          <span>{{ hospital.name }}</span>
+        </div>
+        <p>{{ hospital.tagline }}</p>
+        <p class="d-flex gap-3">
+          {% if hospital.facebook %}<a href="{{ hospital.facebook }}" rel="noopener" target="_blank">Facebook</a>{% endif %}
+          {% if hospital.instagram %}<a href="{{ hospital.instagram }}" rel="noopener" target="_blank">Instagram</a>{% endif %}
+          {% if hospital.youtube %}<a href="{{ hospital.youtube }}" rel="noopener" target="_blank">YouTube</a>{% endif %}
+        </p>
+        <form method="post" action="{% url 'dashboard:subscribe' %}" class="subscribe">
+          {% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}">
+          <input class="form-control" type="email" name="email" placeholder="Your email" aria-label="Email for updates" required>
+          <button class="btn btn-accent" type="submit">Subscribe</button>
+        </form>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h2>Main pages</h2>
+        <ul class="list-unstyled">
+          <li><a href="{% url 'dashboard:home' %}">Home</a></li>
+          <li><a href="{% url 'dashboard:about' %}">About Us</a></li>
+          <li><a href="{% url 'doctors:doctors' %}">Doctors</a></li>
+          <li><a href="{% url 'dashboard:contact' %}">Contact Us</a></li>
+          <li><a href="{% url 'appointments:book' %}">Book Appointment</a></li>
+        </ul>
+        <h2>Utility pages</h2>
+        <ul class="list-unstyled">
+          <li><a href="{% url 'dashboard:laboratory' %}">Lab &amp; Diagnostics</a></li>
+          <li><a href="{% url 'dashboard:articles' %}">Health Articles</a></li>
+          <li><a href="{% url 'dashboard:page' 'terms' %}">Terms and Conditions</a></li>
+          <li><a href="{% url 'dashboard:page' 'privacy' %}">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-3">
+        <h2>Departments</h2>
+        <ul class="list-unstyled">
+          {% for d in footer_departments %}<li><a href="{{ d.get_absolute_url }}">{{ d.name }}</a></li>{% endfor %}
+        </ul>
+      </div>
+      <div class="col-lg-3">
+        <h2>Contact Us</h2>
+        <address>
+          {{ hospital.address|linebreaksbr }}<br>
+          {% if hospital.phone %}<a href="tel:{{ hospital.phone|cut:' ' }}">{{ hospital.phone }}</a><br>{% endif %}
+          {% if hospital.phone_2 %}<a href="tel:{{ hospital.phone_2|cut:' ' }}">{{ hospital.phone_2 }}</a><br>{% endif %}
+          {% if hospital.email %}<a href="mailto:{{ hospital.email }}">{{ hospital.email }}</a><br>{% endif %}
+          {% if hospital.email_2 %}<a href="mailto:{{ hospital.email_2 }}">{{ hospital.email_2 }}</a>{% endif %}
+        </address>
+      </div>
+    </div>
+    <p class="copyright">&copy; {% now "Y" %} {{ hospital.name }}. All rights reserved.</p>
+  </div>
+</footer>

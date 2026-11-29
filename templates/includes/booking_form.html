@@ -1,0 +1,27 @@
+<form class="booking panel" method="post" action="{% url 'appointments:book' %}">
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+  {% if form.errors %}<div class="alert alert-danger">Please correct the fields marked below.</div>{% endif %}
+  <div class="row g-3">
+    <div class="col-md-6">{% include "includes/field.html" with f=form.full_name %}</div>
+    <div class="col-md-6">{% include "includes/field.html" with f=form.phone %}</div>
+    <div class="col-md-6">{% include "includes/field.html" with f=form.whatsapp_number %}</div>
+    <div class="col-md-6">{% include "includes/field.html" with f=form.email %}</div>
+    <div class="col-md-6">{% include "includes/field.html" with f=form.department %}</div>
+    <div class="col-md-6">{% include "includes/field.html" with f=form.doctor %}</div>
+    <div class="col-sm-6">{% include "includes/field.html" with f=form.date %}</div>
+    <div class="col-sm-6">{% include "includes/field.html" with f=form.time %}</div>
+    <fieldset class="col-12">
+      <legend class="form-label fs-6">Mode</legend>
+      {% for choice in form.mode %}<label class="choice">{{ choice.tag }} {{ choice.choice_label }}</label>{% endfor %}
+      {% for e in form.mode.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
+    </fieldset>
+    <div class="col-12">{% include "includes/field.html" with f=form.reason %}</div>
+    <div class="trap" aria-hidden="true">{{ form.website }}</div>
+    <div class="col-12">
+      <button class="btn btn-accent w-100" type="submit">Book Appointment</button>
+      <p class="form-text text-center mb-0 mt-2">Our staff will confirm your date and time. See our <a href="{% url 'dashboard:page' 'privacy' %}">Privacy Policy</a>.</p>
+    </div>
+  </div>
+</form>
+{{ form.doctor_departments|json_script:"doctor-departments" }}

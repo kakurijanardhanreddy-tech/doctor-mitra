@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title }} | {{ hospital.name }}{% endblock %}
+{% block content %}
+{% include "includes/banner.html" with heading=article.title intro=article.category %}
+<section class="section"><div class="container narrow">
+  {% if article.image %}<img class="about-photo" src="{{ article.image.url }}" alt="">{% endif %}
+  {{ article.body|linebreaks }}<p><a href="{% url 'dashboard:articles' %}">&larr; All articles</a></p>
+</div></section>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Lab &amp; Diagnostics | {{ hospital.name }}{% endblock %}
+{% block content %}
+{% include "includes/banner.html" with heading="Lab & Diagnostics" intro="Tests and diagnostic services." %}
+<section class="section"><div class="container"><div class="row g-4">
+  {% for s in services %}<div class="col-md-6 col-lg-4"><article class="card-soft"><h3>{{ s.name }}</h3><p>{{ s.description }}</p></article></div>
+  {% empty %}<div class="col-12 text-center"><p>Service details will be added soon. Please contact us for information.</p><a class="btn btn-accent" href="{% url 'dashboard:contact' %}">Contact Us</a></div>{% endfor %}
+</div></div></section>
+{% endblock %}

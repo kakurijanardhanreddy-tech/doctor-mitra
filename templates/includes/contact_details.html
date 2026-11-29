@@ -1,0 +1,10 @@
+<div class="panel contact-details h-100">
+  {% if hospital.address %}<h3>Address</h3><p>{{ hospital.address|linebreaksbr }}</p>{% endif %}
+  {% if hospital.opening_hours %}<h3>Opening hours</h3><p>{{ hospital.opening_hours|linebreaksbr }}</p>{% endif %}
+  <h3>Phone and email</h3>
+  <p>{% if hospital.phone %}<a href="tel:{{ hospital.phone|cut:' ' }}">{{ hospital.phone }}</a><br>{% endif %}
+     {% if hospital.phone_2 %}<a href="tel:{{ hospital.phone_2|cut:' ' }}">{{ hospital.phone_2 }}</a><br>{% endif %}
+     {% if hospital.email %}<a href="mailto:{{ hospital.email }}">{{ hospital.email }}</a><br>{% endif %}
+     {% if hospital.email_2 %}<a href="mailto:{{ hospital.email_2 }}">{{ hospital.email_2 }}</a>{% endif %}</p>
+  {% if hospital.map_link %}<a class="btn btn-outline-primary-x" href="{{ hospital.map_link }}" target="_blank" rel="noopener">Open on Google Maps</a>{% endif %}
+</div>

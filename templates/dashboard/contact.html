@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Contact Us | {{ hospital.name }}{% endblock %}
+{% block content %}
+{% include "includes/banner.html" with heading="Contact Us" intro="Send a message, call us or visit." %}
+<section class="section"><div class="container"><div class="row g-4">
+  <div class="col-lg-5">{% include "includes/contact_details.html" %}</div>
+  <div class="col-lg-7"><form method="post" class="panel">{% csrf_token %}
+    <h2 class="h4">Send a message</h2>
+    <div class="row g-3">
+      <div class="col-md-6">{% include "includes/field.html" with f=form.name %}</div>
+      <div class="col-md-6">{% include "includes/field.html" with f=form.phone %}</div>
+      <div class="col-12">{% include "includes/field.html" with f=form.email %}</div>
+      <div class="col-12">{% include "includes/field.html" with f=form.message %}</div>
+      <div class="col-12"><button class="btn btn-accent" type="submit">Send message</button></div>
+    </div>
+  </form></div>
+</div></div></section>
+{% endblock %}

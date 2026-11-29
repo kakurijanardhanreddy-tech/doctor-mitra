@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ doctor.name }} | {{ hospital.name }}{% endblock %}
+{% block content %}
+{% include "includes/banner.html" with heading=doctor.name intro=doctor.department.name %}
+<section class="section"><div class="container"><div class="row g-4">
+  <div class="col-md-5 col-lg-4">{% include "includes/doctor_card.html" %}</div>
+  <div class="col-md-7 col-lg-8"><h2>About the doctor</h2>{{ doctor.about|default:"More details will be added soon."|linebreaks }}
+    {% if doctor.registration_number %}<p>Medical registration number: {{ doctor.registration_number }}</p>{% endif %}</div>
+</div></div></section>
+{% endblock %}

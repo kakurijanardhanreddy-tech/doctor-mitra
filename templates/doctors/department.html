@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ department.name }} | {{ hospital.name }}{% endblock %}
+{% block content %}
+{% include "includes/banner.html" with heading=department.name intro=department.summary %}
+<section class="section"><div class="container">
+  <div class="narrow mb-4">{{ department.description|linebreaks }}</div>
+  <p class="text-center"><a class="btn btn-accent" href="{% url 'appointments:book' %}?department={{ department.slug }}">Book in {{ department.name }}</a></p>
+  <div class="row g-4">
+    {% for doctor in doctors %}<div class="col-md-6 col-lg-4">{% include "includes/doctor_card.html" %}</div>
+    {% empty %}<p class="text-center">Doctor profiles for this department will be added soon. You can still send an appointment request.</p>{% endfor %}
+  </div>
+</div></section>
+{% endblock %}

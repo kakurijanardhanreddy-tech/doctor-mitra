@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center gy-5 gx-lg-5">
+      <div class="col-lg-6" data-aos="fade-up">
+        <p class="pill">{{ hospital.tagline }}</p>
+        <h1>{{ hospital.hero_title }} <span>{{ hospital.hero_highlight }}</span></h1>
+        <p class="lead">{{ hospital.hero_text }}</p>
+        <div class="d-flex flex-column flex-sm-row gap-3">
+          <a class="btn btn-accent" href="{% url 'appointments:book' %}">Book an Appointment</a>
+          <a class="btn btn-light-outline" href="{% url 'doctors:doctors' %}">Explore Doctors</a>
+        </div>
+      </div>
+      <div class="col-lg-6" data-aos="zoom-in" data-aos-delay="150">
+        {% if hero_photos %}
+        <div class="hero-photos count-{{ hero_photos|length }}">
+          {% for photo in hero_photos %}<img src="{{ photo.image.url }}" alt="{{ photo.title }}">{% endfor %}
+        </div>
+        {% else %}
+        <img class="img-fluid floating" src="{% static 'img/hero.svg' %}" width="560" height="440" alt="Illustration of a medical cross and heartbeat line">
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container quick">
+  <a href="{% url 'appointments:book' %}"><strong>Book a visit</strong><span>Send your request online</span></a>
+  <a href="{% url 'doctors:doctors' %}"><strong>Find a doctor</strong><span>Search by name or department</span></a>
+  <a href="{% url 'dashboard:contact' %}"><strong>Contact us</strong><span>Address, phone and hours</span></a>
+</div>
+
+{% if departments %}
+<section class="section">
+  <div class="container">
+    <p class="eyebrow">Our Specialities</p>
+    <h2 class="section-title">Healthcare Solutions for All Your Health Needs</h2>
+    <div class="row g-4">
+      {% for d in departments %}<div class="col-sm-6 col-lg-3" data-aos="fade-up">{% include "includes/department_card.html" %}</div>{% endfor %}
+    </div>
+    <p class="text-center mt-4 mb-0"><a class="btn btn-outline-primary-x" href="{% url 'doctors:departments' %}">Browse all specialities</a></p>
+  </div>
+</section>
+{% endif %}
+
+<section class="section section-tint">
+  <div class="container"><div class="row gy-5 gx-lg-5 align-items-start">
+    <div class="col-lg-5" data-aos="fade-up">
+      <p class="eyebrow text-start">Quick request</p>
+      <h2 class="section-title text-start">Book an Appointment</h2>
+      <p>Choose a department, date and time. Tick the WhatsApp box if you want your appointment details sent to your phone.</p>
+      {% if about_photo %}<img class="about-photo" src="{{ about_photo.image.url }}" alt="{{ about_photo.title }}" loading="lazy">{% endif %}
+    </div>
+    <div class="col-lg-7">{% include "includes/booking_form.html" %}</div>
+  </div></div>
+</section>
+
+<section class="section">
+  <div class="container text-center narrow" data-aos="fade-up">
+    <p class="eyebrow">Who we are</p>
+    <h2 class="section-title">{{ hospital.about_title }}</h2>
+    <p>{{ hospital.about_text|truncatewords:50 }}</p>
+    <a class="btn btn-outline-primary-x" href="{% url 'dashboard:about' %}">Read more about us</a>
+  </div>
+  <div class="container mt-5"><div class="row g-4">
+    <div class="col-md-4"><article class="card-soft"><h3>Patient first</h3><p>Your comfort, questions and privacy guide the way we work.</p></article></div>
+    <div class="col-md-4"><article class="card-soft"><h3>Clear communication</h3><p>We explain health matters in words that are easy to understand.</p></article></div>
+    <div class="col-md-4"><article class="card-soft"><h3>Respect for all</h3><p>Every person who visits is treated with dignity and care.</p></article></div>
+  </div></div>
+</section>
+
+{% if doctors %}
+<section class="section section-tint"><div class="container">
+  <p class="eyebrow">Our doctors</p><h2 class="section-title">Meet Our Specialists</h2>
+  <div class="row g-4">{% for doctor in doctors %}<div class="col-md-6 col-lg-4">{% include "includes/doctor_card.html" %}</div>{% endfor %}</div>
+</div></section>
+{% endif %}
+
+{% if facilities %}
+<section class="section"><div class="container">
+  <h2 class="section-title">Hospital Facilities</h2>
+  <div class="row g-4">{% for s in facilities %}<div class="col-md-6 col-lg-4"><article class="card-soft"><h3>{{ s.name }}</h3><p>{{ s.description }}</p></article></div>{% endfor %}</div>
+</div></section>
+{% endif %}
+
+<section class="section section-tint"><div class="container"><div class="row g-4">
+  <div class="col-lg-5"><p class="eyebrow text-start">Find us</p><h2 class="section-title text-start">Visit Us</h2>
+    <p>Come to the hospital, or call us before you travel.</p></div>
+  <div class="col-lg-7">{% include "includes/contact_details.html" %}</div>
+</div></div></section>
+
+{% if testimonials %}
+<section class="section"><div class="container">
+  <h2 class="section-title">Hear from Our Patients</h2>
+  <div class="row g-4 justify-content-center">{% for t in testimonials %}<div class="col-lg-4"><blockquote class="card-soft"><p>{{ t.review }}</p><footer><strong>{{ t.patient_name }}</strong>{% if t.date %} &middot; {{ t.date|date:"F Y" }}{% endif %}</footer></blockquote></div>{% endfor %}</div>
+</div></section>
+{% endif %}
+
+{% if articles %}
+<section class="section"><div class="container">
+  <h2 class="section-title">Health Articles</h2>
+  <div class="row g-4">{% for a in articles %}<div class="col-md-6 col-lg-4">{% include "includes/article_card.html" %}</div>{% endfor %}</div>
+</div></section>
+{% endif %}
+
+<section class="cta"><div class="container">
+  <h2>Your health is our priority</h2>
+  <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
+    <a class="btn btn-accent" href="{% url 'appointments:book' %}">Book an Appointment</a>
+    <a class="btn btn-light-outline" href="{% url 'doctors:departments' %}">Our Services</a>
+  </div>
+</div></section>
+{% endblock %}

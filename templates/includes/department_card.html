@@ -1,0 +1,6 @@
+<article class="card-soft">
+  <span class="badge-icon" aria-hidden="true">{{ d.name|slice:":1" }}</span>
+  <h3>{{ d.name }}</h3>
+  <p>{{ d.summary }}</p>
+  <a class="more" href="{{ d.get_absolute_url }}">View Doctors &rarr;</a>
+</article>
