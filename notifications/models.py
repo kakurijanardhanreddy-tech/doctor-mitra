@@ -33,3 +33,24 @@ class WhatsAppNotification(models.Model):
 
     def __str__(self):
         return f"{self.appointment.reference} {self.event}"
+
+
+class SheetSync(models.Model):
+    """Records whether an appointment row was written to the Google Sheet."""
+
+    class Status(models.TextChoices):
+        SYNCED = "synced", "Saved in Google Sheet"
+        FAILED = "failed", "Failed"
+
+    appointment = models.OneToOneField("appointments.Appointment", on_delete=models.CASCADE, related_name="sheet_sync")
+    status = models.CharField(max_length=10, choices=Status.choices, default=Status.FAILED)
+    error = models.CharField(max_length=300, blank=True)
+    synced_at = models.DateTimeField(null=True, blank=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "Google Sheet record"
+        verbose_name_plural = "Google Sheet records"
+
+    def __str__(self):
+        return f"{self.appointment} - {self.get_status_display()}"

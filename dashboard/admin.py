@@ -16,7 +16,7 @@ class SiteSettingsAdmin(admin.ModelAdmin):
         ("Hospital", {"fields": ("name", "logo", "tagline")}),
         ("Home page top", {"fields": ("hero_title", "hero_highlight", "hero_text")}),
         ("About", {"fields": ("about_title", "about_text")}),
-        ("Contact", {"fields": ("address", "map_link", "opening_hours", "phone", "phone_2", "email", "email_2")}),
+        ("Contact", {"fields": ("address", "map_link", "opening_hours", "phone", "phone_2", "whatsapp_number", "email", "email_2")}),
         ("Social media", {"fields": ("facebook", "instagram", "youtube")}),
         ("Options and colours", {"fields": ("online_consultation", "primary_colour", "accent_colour")}),
     )

@@ -39,6 +39,9 @@ class SiteSettings(PictureModel):
     map_link = models.URLField("Google Maps link", blank=True, max_length=500)
     opening_hours = models.TextField(blank=True, help_text="One line per day or group of days.")
     phone = models.CharField(max_length=30, blank=True)
+    whatsapp_number = models.CharField(
+        "WhatsApp number for questions", max_length=20, blank=True,
+        help_text="Digits only, with country code. Example: 919876543210. Patients tap a button to chat with this number.")
     phone_2 = models.CharField("Second phone", max_length=30, blank=True)
     email = models.EmailField(blank=True)
     email_2 = models.EmailField("Second email", blank=True)
@@ -53,6 +56,29 @@ class SiteSettings(PictureModel):
 
     class Meta:
         verbose_name = verbose_name_plural = "Hospital details"
+
+    @property
+    def whatsapp_link(self):
+        """Opens a WhatsApp chat with this hospital. Empty if no number is set."""
+        from urllib.parse import quote
+
+        from django.conf import settings
+        digits = "".join(c for c in self.whatsapp_number if c.isdigit())
+        if len(digits) == 10:
+            digits = settings.DEFAULT_COUNTRY_CODE + digits
+        if len(digits) < 11:
+            return ""
+        return f"https://wa.me/{digits}?text=" + quote(f"Hello {self.name}, I have a question.")
+
+    @property
+    def maps_url(self):
+        """Google Maps link: the saved link, or a search made from the address."""
+        from urllib.parse import quote_plus
+        if self.map_link:
+            return self.map_link
+        if self.address.strip():
+            return "https://www.google.com/maps/search/?api=1&query=" + quote_plus(" ".join(self.address.split()))
+        return ""
 
     def clean(self):
         errors = {}

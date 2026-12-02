@@ -62,6 +62,7 @@ class Appointment(models.Model):
         """Saves, then prepares a WhatsApp message if something important changed."""
         from notifications.emails import queue_email
         from notifications.services import queue_whatsapp
+        from notifications.sheets import queue_sheet_sync
 
         if self.whatsapp_opt_in and not self.opted_in_at:
             self.opted_in_at = timezone.now()
@@ -78,6 +79,7 @@ class Appointment(models.Model):
             if event:
                 queue_whatsapp(self, event)
                 queue_email(self, event)
+            queue_sheet_sync(self)
 
     def _event(self, old):
         if old is None:

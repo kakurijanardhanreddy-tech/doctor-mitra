@@ -49,7 +49,9 @@
           {% if hospital.phone %}<a href="tel:{{ hospital.phone|cut:' ' }}">{{ hospital.phone }}</a><br>{% endif %}
           {% if hospital.phone_2 %}<a href="tel:{{ hospital.phone_2|cut:' ' }}">{{ hospital.phone_2 }}</a><br>{% endif %}
           {% if hospital.email %}<a href="mailto:{{ hospital.email }}">{{ hospital.email }}</a><br>{% endif %}
-          {% if hospital.email_2 %}<a href="mailto:{{ hospital.email_2 }}">{{ hospital.email_2 }}</a>{% endif %}
+          {% if hospital.email_2 %}<a href="mailto:{{ hospital.email_2 }}">{{ hospital.email_2 }}</a><br>{% endif %}
+          {% if hospital.whatsapp_link %}<a href="{{ hospital.whatsapp_link }}" target="_blank" rel="noopener">Chat on WhatsApp</a><br>{% endif %}
+          {% if hospital.maps_url %}<a href="{{ hospital.maps_url }}" target="_blank" rel="noopener">Get Directions</a>{% endif %}
         </address>
       </div>
     </div>

@@ -134,3 +134,18 @@ a { color: var(--primary); }
   .ticker-track { animation: none; padding: 0 1rem; display: block; }
   .ticker ul { flex-wrap: wrap; gap: .25rem 2rem; }
 }
+
+/* Booking section: left column */
+.booking-side .side-photo { max-height: 260px; margin: 0 0 1.25rem; }
+.booking-side .side-card { margin-bottom: 1.25rem; padding: 1.5rem; }
+.booking-side .side-card h3 { font-size: 1.15rem; color: var(--deep); margin-bottom: .9rem; }
+.booking-side .steps { list-style: none; counter-reset: step; margin: 0; padding: 0; }
+.booking-side .steps li { counter-increment: step; position: relative; padding: 0 0 1rem 3rem; min-height: 2.4rem; }
+.booking-side .steps li:last-child { padding-bottom: 0; }
+.booking-side .steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--primary); color: #FFFFFF; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+@media (min-width: 992px) { .booking-side { align-self: flex-start; position: sticky; top: 96px; } }
+
+/* Floating WhatsApp button */
+.wa-float { position: fixed; right: 16px; bottom: 16px; z-index: 1030; display: flex; align-items: center; gap: .5rem; min-height: 48px; padding: 0 1.1rem; border-radius: 40px; background: #0B6B3A; color: #FFFFFF; font-weight: 600; text-decoration: none; box-shadow: 0 10px 26px rgba(0, 0, 0, .25); }
+.wa-float:hover, .wa-float:focus { background: #08522D; color: #FFFFFF; }
+@media (max-width: 420px) { .wa-float span { display: none; } .wa-float { width: 52px; height: 52px; padding: 0; justify-content: center; } }

@@ -127,6 +127,13 @@ WHATSAPP = {
     "verify_token": os.getenv("WHATSAPP_VERIFY_TOKEN", ""),
 }
 
+# Extra safety, switched on automatically when DEBUG=False (live website)
+if not DEBUG:
+    SECURE_SSL_REDIRECT = True
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_HSTS_SECONDS = 3600
+
 # Email. Without a username and password, emails are only printed in the terminal.
 EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER", "")
 EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "").replace(" ", "")
@@ -140,9 +147,7 @@ EMAIL_USE_TLS = True
 EMAIL_TIMEOUT = 10
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER or "test@localhost"
 
-# Extra safety, switched on automatically when DEBUG=False (live website)
-if not DEBUG:
-    SECURE_SSL_REDIRECT = True
-    SESSION_COOKIE_SECURE = True
-    CSRF_COOKIE_SECURE = True
-    SECURE_HSTS_SECONDS = 3600
+# Google Sheets register of appointments (leave empty to switch it off)
+GOOGLE_SHEET_ID = os.getenv("GOOGLE_SHEET_ID", "")
+GOOGLE_CREDENTIALS_FILE = os.getenv("GOOGLE_CREDENTIALS_FILE", str(BASE_DIR / "credentials" / "google.json"))
+GOOGLE_SHEET_TAB = os.getenv("GOOGLE_SHEET_TAB", "Appointments")

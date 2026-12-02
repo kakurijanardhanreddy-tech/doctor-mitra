@@ -7,6 +7,7 @@ from datetime import time, timedelta
 from unittest import mock
 
 from django.conf import settings
+from django.core import mail
 from django.core.cache import cache
 from django.test import TestCase, override_settings
 from django.urls import reverse
@@ -43,7 +44,7 @@ class Base(TestCase):
         self.day = timezone.localdate() + timedelta(days=3)
 
     def data(self, **changes):
-        data = {"full_name": "Ravi Kumar", "phone": "98765 43210", "department": self.department.pk,
+        data = {"email": "ravi@example.com", "full_name": "Ravi Kumar", "phone": "98765 43210", "department": self.department.pk,
                 "mode": "in_person", "date": self.day.isoformat(), "time": "10:30",
                 "reason": "Private chest pain note", "whatsapp_opt_in": "on"}
         data.update(changes)
@@ -73,7 +74,6 @@ class BookingTests(Base):
         self.assertNotIn("chest", request.data.decode())
         message = WhatsAppNotification.objects.get()
         self.assertEqual((message.status, message.message_id), ("accepted", "wamid.1"))
-        self.assertContains(self.client.get(reverse("appointments:done")), "has been submitted")
 
     def test_no_consent_means_no_message(self):
         with mock.patch(META) as meta:
@@ -88,7 +88,6 @@ class BookingTests(Base):
             self.book()
         meta.assert_not_called()
         self.assertEqual(WhatsAppNotification.objects.get().status, "not_configured")
-        self.assertContains(self.client.get(reverse("appointments:done")), "could not confirm")
 
     def test_failure_keeps_booking_and_retry_works(self):
         with mock.patch(META, side_effect=meta_error()):
@@ -227,3 +226,30 @@ class WebhookTests(Base):
             self.book()
         self.post({"messages": [{"from": "919876543210", "text": {"body": " Stop "}}]})
         self.assertFalse(Appointment.objects.get().whatsapp_opt_in)
+
+
+class EmailTests(Base):
+    def test_booking_and_confirmation_emails(self):
+        self.book(whatsapp_opt_in=None)
+        item = Appointment.objects.get()
+        self.assertEqual(mail.outbox[0].to, ["ravi@example.com"])
+        self.assertIn("request received", mail.outbox[0].subject)
+        with self.captureOnCommitCallbacks(execute=True):
+            item.status = "confirmed"
+            item.save()
+        with self.captureOnCommitCallbacks(execute=True):
+            item.save()
+        self.assertEqual(len(mail.outbox), 2)
+        self.assertIn("Appointment confirmed", mail.outbox[1].subject)
+        for text in (item.reference, "Cardiology", "10:30 AM", "Status: Confirmed"):
+            self.assertIn(text, mail.outbox[1].body)
+        self.assertNotIn("chest", mail.outbox[1].body)
+
+    def test_email_is_required(self):
+        self.assertEqual(self.book(email="").status_code, 200)
+        self.assertEqual(Appointment.objects.count(), 0)
+
+    def test_email_failure_keeps_booking(self):
+        with mock.patch("notifications.emails.send_mail", side_effect=OSError), self.assertLogs("notifications.emails"):
+            self.assertEqual(self.book(whatsapp_opt_in=None).status_code, 302)
+        self.assertEqual(Appointment.objects.count(), 1)

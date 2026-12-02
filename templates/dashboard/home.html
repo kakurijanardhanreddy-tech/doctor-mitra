@@ -47,11 +47,28 @@
 
 <section class="section section-tint">
   <div class="container"><div class="row gy-5 gx-lg-5 align-items-start">
-    <div class="col-lg-5" data-aos="fade-up">
+    <div class="col-lg-5 booking-side" data-aos="fade-up">
       <p class="eyebrow text-start">Quick request</p>
       <h2 class="section-title text-start">Book an Appointment</h2>
       <p>Choose a department, date and time. Tick the WhatsApp box if you want your appointment details sent to your phone.</p>
-      {% if about_photo %}<img class="about-photo" src="{{ about_photo.image.url }}" alt="{{ about_photo.title }}" loading="lazy">{% endif %}
+      {% if about_photo %}<img class="about-photo side-photo" src="{{ about_photo.image.url }}" alt="{{ about_photo.title }}" loading="lazy">{% endif %}
+      <div class="panel side-card">
+        <h3>How it works</h3>
+        <ol class="steps">
+          <li><strong>Send your request.</strong> Fill the form. It takes about a minute.</li>
+          <li><strong>We confirm it.</strong> Our team checks the doctor's time and confirms.</li>
+          <li><strong>Get your details.</strong> Your appointment details are sent to your email.</li>
+        </ol>
+      </div>
+      <div class="panel side-card">
+        <h3>Need help or have a question?</h3>
+        <p class="mb-3">Our team is happy to help before you book.</p>
+        <div class="d-flex flex-wrap gap-2">
+          {% if hospital.phone %}<a class="btn btn-outline-primary-x" href="tel:{{ hospital.phone|cut:' ' }}">Call us</a>{% endif %}
+          {% if hospital.whatsapp_link %}<a class="btn btn-accent" href="{{ hospital.whatsapp_link }}" target="_blank" rel="noopener">Ask on WhatsApp</a>{% endif %}
+          {% if hospital.maps_url %}<a class="btn btn-outline-primary-x" href="{{ hospital.maps_url }}" target="_blank" rel="noopener">Get Directions</a>{% endif %}
+        </div>
+      </div>
     </div>
     <div class="col-lg-7">{% include "includes/booking_form.html" %}</div>
   </div></div>

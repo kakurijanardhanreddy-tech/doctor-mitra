@@ -6,5 +6,8 @@
      {% if hospital.phone_2 %}<a href="tel:{{ hospital.phone_2|cut:' ' }}">{{ hospital.phone_2 }}</a><br>{% endif %}
      {% if hospital.email %}<a href="mailto:{{ hospital.email }}">{{ hospital.email }}</a><br>{% endif %}
      {% if hospital.email_2 %}<a href="mailto:{{ hospital.email_2 }}">{{ hospital.email_2 }}</a>{% endif %}</p>
-  {% if hospital.map_link %}<a class="btn btn-outline-primary-x" href="{{ hospital.map_link }}" target="_blank" rel="noopener">Open on Google Maps</a>{% endif %}
+  <div class="d-flex flex-wrap gap-2">
+    {% if hospital.maps_url %}<a class="btn btn-outline-primary-x" href="{{ hospital.maps_url }}" target="_blank" rel="noopener">Get Directions</a>{% endif %}
+    {% if hospital.whatsapp_link %}<a class="btn btn-accent" href="{{ hospital.whatsapp_link }}" target="_blank" rel="noopener">Ask on WhatsApp</a>{% endif %}
+  </div>
 </div>

@@ -1,3 +1,11 @@
+// Always start at the top when the page is refreshed (unless the address has a #section)
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+if (!window.location.hash) {
+  document.documentElement.style.scrollBehavior = "auto";
+  window.scrollTo(0, 0);
+  requestAnimationFrame(() => { document.documentElement.style.scrollBehavior = ""; });
+}
+
 // Entrance animations
 if (window.AOS) {
   AOS.init({ duration: 700, once: true, disable: window.matchMedia("(prefers-reduced-motion: reduce)").matches });
